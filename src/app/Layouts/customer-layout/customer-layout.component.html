@@ -1,0 +1,41 @@
+<mat-toolbar class="toolbar">
+  <div class="logo" (click)="navigateToDashboard()">
+    <mat-icon>person</mat-icon>
+    CUSTOMER DASHBOARD
+  </div>
+
+  <div class="nav-toggle" (click)="toggleNav()">
+    <mat-icon>{{ isNavVisible ? 'close' : 'menu' }}</mat-icon>
+  </div>
+
+  <nav #navMenu class="nav-links" [class.show]="isNavVisible">
+    <div
+      class="nav-item"
+      *ngFor="let menu of menus"
+      [class.expandable]="isMobile && menu.items.length > 0"
+    >
+      <a
+        *ngIf="menu.items.length > 0"
+        href="javascript:void(0)"
+        (click)="toggleDropdown(menu.key)"
+      >
+        <mat-icon>{{ menu.icon }}</mat-icon>
+        {{ menu.label }}
+        <span *ngIf="isMobile" class="arrow">▼</span>
+      </a>
+
+      <a
+        *ngIf="menu.items.length === 0"
+        [routerLink]="menu.key === 'logout' ? null : menu.link"
+        (click)="menu.key === 'logout' ? logout() : closeNav()"
+      >
+        <mat-icon>{{ menu.icon }}</mat-icon>
+        {{ menu.label }}
+      </a>
+    </div>
+  </nav>
+</mat-toolbar>
+
+<div class="container mt-4">
+  <router-outlet></router-outlet>
+</div>

@@ -1,0 +1,29 @@
+<div class="container">
+  <h2>Update Product</h2>
+
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()" enctype="multipart/form-data">
+    <label>Name</label>
+    <input type="text" formControlName="name" />
+
+    <label>Description</label>
+    <textarea formControlName="description"></textarea>
+
+    <label>Price</label>
+    <input type="number" formControlName="price" />
+
+    <label>Quantity</label>
+    <input type="number" formControlName="quantity" />
+
+    <label>Photo</label>
+    <input type="file" (change)="onFileSelected($event)" accept="image/*" />
+
+    <div class="preview" *ngIf="photoPreview">
+      <img [src]="'assets/' +photoPreview" alt="Photo Preview" />
+    </div>
+
+    <button type="submit" [disabled]="productForm.invalid">Update Product</button>
+      <button type="button" (click)="cancel()">Cancel</button>
+  </form>
+
+  <p *ngIf="successMessage" class="success-message">{{ successMessage }}</p>
+</div>

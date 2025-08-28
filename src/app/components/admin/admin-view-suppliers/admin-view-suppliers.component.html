@@ -1,0 +1,49 @@
+<div class="supplier-container">
+  <h2>Supplier List</h2>
+
+  <p *ngIf="successMessage" class="success">{{ successMessage }}</p>
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+  <div class="filter-container">
+    <input type="text" placeholder="Filter by ID" [(ngModel)]="filterId" (input)="applyFilter()" />
+    <input type="text" placeholder="Filter by Name" [(ngModel)]="filterName" (input)="applyFilter()" />
+  </div>
+  <div class="table-wrapper" *ngIf="suppliers.length > 0; else noSuppliers">
+    <table class="responsive-table">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let supplier of suppliers">
+          <td data-label="Id">{{ supplier.id }}</td>
+          <td data-label="Name">{{ supplier.name }}</td>
+          <td data-label="Email">{{ supplier.email }}</td>
+          <td data-label="Phone">{{ supplier.phone }}</td>
+          <td data-label="Actions">
+             <button (click)="openDeleteModal(supplier.id)">Delete</button>
+
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+<div class="modal-backdrop" *ngIf="showDeleteModal">
+  <div class="modal">
+    <h3>Confirm Delete</h3>
+    <p>Are you sure you want to delete this supplier?</p>
+    <div class="modal-actions">
+      <button (click)="confirmDelete()">Delete</button>
+      <button class="cancel" (click)="closeDeleteModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+  <ng-template #noSuppliers>
+    <p>No suppliers found.</p>
+  </ng-template>
+</div>

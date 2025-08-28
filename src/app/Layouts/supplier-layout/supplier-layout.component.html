@@ -1,0 +1,26 @@
+<mat-toolbar class="toolbar">
+  <div class="logo"(click)="navigateToDashboard()">
+    <mat-icon>store</mat-icon>
+    SUPPLIER DASHBOARD
+  </div>
+
+  <div class="nav-toggle" (click)="toggleNav()">
+    <mat-icon>{{ isNavVisible ? 'close' : 'menu' }}</mat-icon>
+  </div>
+
+  <nav #navMenu class="nav-links" [class.show]="isNavVisible">
+    <div class="nav-item" *ngFor="let menu of menus">
+      <a
+        [routerLink]="menu.link"
+        (click)="menu.key === 'logout' ? logout() : closeNav()"
+      >
+        <mat-icon>{{ menu.icon }}</mat-icon>
+        {{ menu.label }}
+      </a>
+    </div>
+  </nav>
+</mat-toolbar>
+
+<div class="container mt-4">
+  <router-outlet></router-outlet>
+</div>

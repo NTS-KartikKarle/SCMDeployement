@@ -1,0 +1,38 @@
+<div class="assign-form">
+  <h2>Assign Supplier for Order #{{ order.id }}</h2>
+  
+  <p><strong>Products:</strong></p>
+  <ul>
+    <li *ngFor="let item of order.items">
+      {{ item.productName }} (x{{ item.quantity }})
+    </li>
+  </ul>
+
+  <p><strong>Customer:</strong> {{ order.customerName }}</p>
+  <p><strong>Status:</strong> {{ order.status }}</p>
+
+  <label for="supplier">Choose Supplier:</label>
+  <select [(ngModel)]="selectedSupplierId" id="supplier">
+    <option value="">-- Select Supplier --</option>
+    <option *ngFor="let s of suppliers" [value]="s.id">
+      {{ s.name }} ({{ s.phone }})
+    </option>
+  </select>
+
+  <div class="button-group">
+    <button 
+      (click)="assignSupplier()" 
+      [disabled]="!selectedSupplierId"
+    >
+      Assign Supplier
+    </button>
+
+    <button 
+      type="button" 
+      class="cancel-btn" 
+      (click)="cancelAssignment()"
+    >
+      Cancel
+    </button>
+  </div>
+</div>

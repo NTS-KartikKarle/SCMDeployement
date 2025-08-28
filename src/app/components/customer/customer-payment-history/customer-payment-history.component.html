@@ -1,0 +1,43 @@
+<div class="payment-history-container">
+  <h2>My Payment History</h2>
+
+  <div class="filter-section">
+    <label for="statusFilter">Filter by Status:</label>
+    <select id="statusFilter" [(ngModel)]="selectedFilter" (change)="filterPayments()">
+      <option value="">All</option>
+      <option value="PENDING">Pending</option>
+      <option value="PAID">Paid</option>
+    </select>
+  </div>
+
+  <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+
+  <div *ngIf="filteredPayments.length === 0" class="no-payments">
+    No payments found.
+  </div>
+
+  <div *ngFor="let payment of filteredPayments" class="payment-card">
+  <p><strong>Payment ID:</strong> {{ payment.id }}</p>
+  <p><strong>Order ID:</strong> {{ payment.orderId }}</p>
+  <p><strong>Amount:</strong> ₹{{ payment.amount }}</p>
+  <p><strong>Status:</strong> {{ payment.status }}</p>
+  <p *ngIf="payment.status === 'PAID'"><strong>Paid On:</strong> {{ payment.date | date:'medium' }}</p>
+
+  <button
+    *ngIf="payment.status === 'PENDING'"
+    (click)="markAsPaid(payment.id)"
+    class="mark-paid-btn"
+  >
+    Mark as Paid
+  </button>
+
+  <button
+    *ngIf="payment.status === 'PAID'"
+    (click)="printPayment(payment.id)"
+    class="print-btn"
+  >
+    Print Bill
+  </button>
+</div>
+
+</div>

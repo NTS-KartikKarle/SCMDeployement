@@ -1,0 +1,134 @@
+.assign-form {
+  max-width: 480px;
+  margin: 30px auto;
+  padding: 25px 20px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #1f2937;
+}
+
+.assign-form h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #111827;
+}
+
+.assign-form p {
+  font-size: 1rem;
+  margin: 10px 0 8px 0;
+  font-weight: 600;
+}
+
+.assign-form ul {
+  list-style: disc inside;
+  padding-left: 15px;
+  margin-bottom: 20px;
+  color: #374151;
+}
+
+.assign-form li {
+  margin-bottom: 6px;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.assign-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #4b5563;
+}
+
+.assign-form select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1.5px solid #d1d5db;
+  background-color: #f9fafb;
+  color: #111827;
+  transition: border-color 0.3s ease;
+  outline: none;
+  margin-bottom: 25px;
+}
+
+.assign-form select:focus {
+  border-color: #3b82f6;
+  background-color: #fff;
+}
+
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.button-group button {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 12px 28px;
+  border-radius: 8px;
+  border: none;
+  transition: background-color 0.3s ease;
+  min-width: 140px;
+  flex-grow: 1;
+  max-width: 180px;
+  text-align: center;
+}
+
+.button-group button:disabled {
+  cursor: not-allowed;
+  background-color: #a5b4fc;
+  color: #d1d5db;
+}
+
+.button-group button:not(:disabled):hover {
+  filter: brightness(0.9);
+}
+
+.button-group button:first-child {
+  background-color: #3b82f6; /* Blue */
+  color: white;
+}
+
+.button-group button.cancel-btn {
+  background-color: #ef4444; /* Red */
+  color: white;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .assign-form {
+    padding: 20px 15px;
+    max-width: 90%;
+  }
+
+  .assign-form h2 {
+    font-size: 1.5rem;
+  }
+
+  .assign-form select {
+    font-size: 0.95rem;
+    padding: 9px 10px;
+    margin-bottom: 20px;
+  }
+
+  .button-group button {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    max-width: 100%;
+    flex-grow: unset;
+  }
+
+  .button-group {
+    flex-direction: column;
+    gap: 12px;
+  }
+}

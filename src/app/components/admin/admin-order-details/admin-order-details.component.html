@@ -1,0 +1,14 @@
+<div class="order-details">
+  <h2>Order #{{ order.id }} Details</h2>
+  <p><strong>Customer:</strong> {{ order.customerName }}</p>
+  <p><strong>Status:</strong> {{ order.status }}</p>
+  <p><strong>Total Price:</strong> ₹{{ order.totalPrice }}</p>
+  <p *ngIf="order.address"><strong>Address:</strong> {{ order.address }}</p>
+
+  <h3>Products:</h3>
+  <ul>
+    <li *ngFor="let item of order.items">
+      {{ item.productName }} - Qty: {{ item.quantity }} - ₹{{ item.price }}
+    </li>
+  </ul>
+</div>

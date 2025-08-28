@@ -1,0 +1,53 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <h2>Signup</h2>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+
+      <label for="name">Full Name</label>
+      <input type="text" id="name" formControlName="name" />
+      <div *ngIf="signupForm.get('name')?.invalid && signupForm.get('name')?.touched" class="error-text">
+        Name is required.
+      </div>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" formControlName="email" />
+      <div *ngIf="signupForm.get('email')?.invalid && signupForm.get('email')?.touched" class="error-text">
+        Enter a valid email.
+      </div>
+
+      <label for="phone">Phone</label>
+      <input type="text" id="phone" formControlName="phone" />
+      <div *ngIf="signupForm.get('phone')?.invalid && signupForm.get('phone')?.touched" class="error-text">
+        Enter a valid 10-digit phone number.
+      </div>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" formControlName="password" />
+      <div *ngIf="signupForm.get('password')?.invalid && signupForm.get('password')?.touched" class="error-text">
+        Password is required.
+      </div>
+
+      <label for="role">Signup As</label>
+      <select id="role" formControlName="role">
+        <option value="">Select role</option>
+        <option value="CUSTOMER">Customer</option>
+        <option value="SUPPLIER">Supplier</option>
+      </select>
+      <div *ngIf="signupForm.get('role')?.invalid && signupForm.get('role')?.touched" class="error-text">
+        Role is required.
+      </div>
+
+      <div *ngIf="errorMessage" class="error-text">{{ errorMessage }}</div>
+      <div *ngIf="successMessage" style="color: green;">{{ successMessage }}</div>
+
+      <button type="submit" [disabled]="signupForm.invalid">Submit Request</button>
+    </form>
+    <p style="text-align: center; margin-top: 1rem;">
+  Already have an account?
+  <a routerLink="/login">Login here</a>
+</p>
+  </div>
+</div>
+
+<app-login-signup-cloud></app-login-signup-cloud>

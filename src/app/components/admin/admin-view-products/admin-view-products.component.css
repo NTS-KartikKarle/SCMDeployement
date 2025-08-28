@@ -1,0 +1,94 @@
+.product-admin-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.product-admin-list > div {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.product-admin-list > div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.product-admin-list img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  background: #f7f7f7;
+}
+
+.product-admin-list h3 {
+  font-size: 1.2rem;
+  margin: 10px 0 5px;
+  text-align: center;
+  color: #333;
+}
+
+.product-admin-list p {
+  margin: 4px 0;
+  color: #555;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.product-admin-list button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px 0;
+  font-weight: 600;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.product-admin-list button:first-of-type {
+  background-color: #3576d8;
+  color: white;
+  margin-bottom: 8px;
+}
+
+.product-admin-list button:first-of-type:hover {
+  background-color: #285bb5;
+}
+
+.product-admin-list button:last-of-type {
+  background-color: #e55353;
+  color: white;
+}
+
+.product-admin-list button:last-of-type:hover {
+  background-color: #b03a3a;
+}
+
+@media (max-width: 600px) {
+  .product-admin-list {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    padding: 15px;
+    gap: 15px;
+  }
+  
+  .product-admin-list img {
+    height: 140px;
+  }
+}
+
+.product-admin-list .buttons {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}

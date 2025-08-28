@@ -1,0 +1,39 @@
+<div class="orders-container">
+  <h2>My Assigned Orders</h2>
+
+  <label for="statusFilter">Filter by Status:</label>
+  <select id="statusFilter" [(ngModel)]="selectedStatus" (change)="filterOrders()">
+    <option value="">All</option>
+    <option value="ASSIGNED">Assigned (Pending)</option>
+    <option value="DELIVERED">Delivered</option>
+  </select>
+
+  <div *ngFor="let order of filteredOrders" class="order-card">
+    <p><strong>Order ID:</strong> {{ order.id }}</p>
+    <p><strong>Status:</strong> {{ order.status | orderStatus }}</p> <!-- Use the pipe here -->
+    <p><strong>Total:</strong> ₹{{ order.totalPrice }}</p>
+    <p><strong>Order Address:</strong> {{ order.address }}</p>
+    
+    <button 
+      (click)="markDelivered(order.id)" 
+      [disabled]="order.status === 3">
+      Mark Delivered
+    </button>
+
+    <button (click)="viewCustomer(order.customerId)">View Customer</button>
+  </div>
+
+  <p *ngIf="filteredOrders.length === 0" class="no-orders">No orders found.</p>
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+</div>
+
+<!-- Customer Modal -->
+<div class="modal" *ngIf="showCustomerModal">
+  <div class="modal-content">
+    <span class="close" (click)="closeCustomerModal()">&times;</span>
+    <h3>Customer Details</h3>
+    <p><strong>Name:</strong> {{ selectedCustomer?.name }}</p>
+    <p><strong>Email:</strong> {{ selectedCustomer?.email }}</p>
+    <p><strong>Phone:</strong> {{ selectedCustomer?.phone }}</p>
+  </div>
+</div>

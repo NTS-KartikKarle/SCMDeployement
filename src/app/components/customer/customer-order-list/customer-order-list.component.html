@@ -1,0 +1,53 @@
+<div class="order-list">
+  <h2>My Orders</h2>
+
+  <label for="statusFilter">Filter by Status:</label>
+  <select id="statusFilter" [(ngModel)]="selectedStatus" (change)="filterOrders()">
+    <option value="">All</option>
+    <option value="PENDING">Pending</option>
+    <option value="ASSIGNED">Assigned</option>
+    <option value="DELIVERED">Delivered</option>
+  </select>
+
+  <!-- Success Message Section -->
+  <p *ngIf="successMessage" class="success">{{ successMessage }}</p>
+
+  <div *ngFor="let order of filteredOrders" class="order-card">
+    <p><strong>Order ID:</strong> {{ order.id }}</p>
+    <p><strong>Status:</strong> {{ order.status | orderStatus }}</p>
+    <p><strong>Payment Status:</strong> {{ order.paymentStatus || 'Pending' }}</p>
+    <p><strong>Total:</strong> ₹{{ order.totalPrice }}</p>
+    <p *ngIf="order.address"><strong>Delivery Address:</strong> {{ order.address }}</p>
+
+    <div class="products-section">
+      <h4>Products:</h4>
+      <div class="product-list">
+        <div *ngFor="let item of order.items" class="product-item">
+          <span class="product-name">{{ item.productName }}</span>
+          <span class="product-qty">Qty: {{ item.quantity }}</span>
+        </div>
+      </div>
+    </div>
+
+    <button (click)="cancelOrder(order.id)" [disabled]="order.status !== 1">
+      Cancel Order
+    </button>
+
+    <button *ngIf="order.status === 2" (click)="viewSupplier(order.supplierId)">
+      View Supplier Details
+    </button>
+  </div>
+
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+</div>
+
+<div class="modal" *ngIf="showSupplierModal">
+  <div class="modal-content">
+    <span class="close" (click)="closeSupplierModal()">&times;</span>
+    <h3>Supplier Details</h3>
+    <p><strong>Name:</strong> {{ selectedSupplier?.name }}</p>
+    <p><strong>Email:</strong> {{ selectedSupplier?.email }}</p>
+    <p><strong>Phone:</strong> {{ selectedSupplier?.phone }}</p>
+    <p *ngIf="selectedSupplier?.address"><strong>Address:</strong> {{ selectedSupplier?.address }}</p>
+  </div>
+</div>

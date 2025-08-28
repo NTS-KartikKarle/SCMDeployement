@@ -1,0 +1,53 @@
+<div class="order-container">
+  <h2>Order List</h2>
+
+  <div class="filter-section">
+    <label for="status">Filter by Status:</label>
+    <select id="status" [(ngModel)]="selectedStatus" (change)="filterByStatus()">
+      <option value="">All</option>
+      <option value="PENDING">Pending</option>
+      <option value="ASSIGNED">Assigned</option>
+      <option value="DELIVERED">Delivered</option>
+    </select>
+  </div>
+
+  <table *ngIf="filteredOrders.length > 0" class="orders-table">
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>Customer</th>
+        <th>Product</th>
+        <th>Total Price</th>
+        <th>Address</th>       
+        <th>Payment</th>
+        <th>Status</th>
+        <th>Supplier</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let order of filteredOrders">
+        <td data-label="Order ID">{{ order.id }}</td>
+        <td data-label="Customer">{{ order.customerName }}</td>
+        <td data-label="Product">
+          <ul class="product-list">
+            <li *ngFor="let item of order.items">
+              {{ item.productName }} x {{ item.quantity }}
+            </li>
+          </ul>
+        </td>
+        <td data-label="Total Price">₹{{ order.totalPrice }}</td>
+        <td data-label="Address">{{ order.address || 'Not Provided' }}</td> 
+        <td data-label="Payment">{{ order.paymentStatus || 'UNPAID' }}</td>
+        <td data-label="Status">{{ order.status | orderStatus }}</td>
+        <td data-label="Supplier">{{ order.supplierId || 'Not Assigned' }}</td>
+        <td class="btn-grp" data-label="Actions">
+          <button (click)="viewOrder(order.id)" class="btn-details">Details</button>
+          <button *ngIf="order.status === 1" (click)="assignOrder(order.id)" class="btn-assign">Assign</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="filteredOrders.length === 0" class="no-orders">No orders found.</p>
+</div>

@@ -1,0 +1,39 @@
+<div class="product-catalog">
+  <div class="product-card" *ngFor="let product of products">
+    <img
+      [src]="'assets/' + product.image"
+      alt="Product Image"
+      (error)="setDefaultImage($event)"
+    />
+
+    <div class="product-info">
+      <h3>{{ product.name }}</h3>
+      <p class="price">₹{{ product.price }}</p>
+      <p><strong>Available:</strong> {{ product.qty }}</p>
+      <p class="description">
+        {{ product.description | slice: 0:80 }}
+        <span *ngIf="product.description.length > 80">...</span>
+      </p>
+    </div>
+
+    <div class="cart-controls" *ngIf="product.id !== undefined">
+      <button (click)="decreaseQty(product)" [disabled]="!cart[product.id]">-</button>
+      <span>{{ cart[product.id]?.quantity || 0 }}</span>
+      <button (click)="increaseQty(product)" [disabled]="product.qty <= 0">+</button>
+    </div>
+  </div>
+</div>
+
+<div class="checkout-wrapper" *ngIf="hasCartItems()">
+  <button class="checkout-btn" (click)="placeOrder()">Place Order</button>
+</div>
+<div class="modal" *ngIf="showAddressModal">
+  <div class="modal-content address-modal-content">
+    <h3>Enter Delivery Address</h3>
+    <textarea [(ngModel)]="orderAddress" rows="4" placeholder="Enter your delivery address here"></textarea>
+    <div class="modal-actions">
+      <button (click)="confirmPlaceOrder()">Confirm</button>
+      <button (click)="cancelPlaceOrder()">Cancel</button>
+    </div>
+  </div>
+</div>

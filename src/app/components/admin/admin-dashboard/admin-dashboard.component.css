@@ -1,0 +1,68 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+.background {
+  position: fixed; 
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-image: url('../../../../assets/admindashboard.png');
+  background-size: contain;       
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(8px);
+  z-index: -1;
+}
+
+.overlay {
+  background-color: rgba(98, 93, 93, 0.83);
+  color: white;
+  padding: 40px 60px;
+  border-radius: 12px;
+  text-align: center;
+  z-index: 1;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+  max-width: 90%;
+  width: 400px;
+}
+
+.overlay h2 {
+  font-size: 2.25rem; 
+  margin-bottom: 16px;
+}
+
+.overlay p {
+  font-size: 1.125rem; 
+  margin-top: 0;
+  line-height: 1.4;
+}
+
+@media (max-width: 480px) {
+  .overlay {
+    padding: 30px 20px;
+    width: 90%;
+  }
+
+  .overlay h2 {
+    font-size: 1.75rem;
+  }
+
+  .overlay p {
+    font-size: 1rem;
+  }
+}

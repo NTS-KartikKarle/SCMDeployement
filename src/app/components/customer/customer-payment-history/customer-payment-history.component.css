@@ -1,0 +1,179 @@
+/* Container for the payment history */
+.payment-history-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Center title */
+.payment-history-container h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+/* Filter section */
+.filter-section {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.filter-section label {
+  margin-right: 10px;
+}
+
+.filter-section select {
+  padding: 5px;
+  font-size: 1rem;
+}
+
+/* Error message */
+.error-message {
+  color: red;
+  text-align: center;
+  margin: 20px 0;
+}
+
+/* No payments found message */
+.no-payments {
+  text-align: center;
+  font-size: 1.2rem;
+  color: gray;
+}
+
+/* Payment card container */
+.payment-card {
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.payment-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Payment card content */
+.payment-card p {
+  font-size: 1rem;
+  margin: 5px 0;
+}
+
+/* Mark as Paid Button */
+.mark-paid-btn {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.mark-paid-btn:hover {
+  background-color: #45a049;
+}
+
+/* Print button styling */
+.print-btn {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.1rem;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.print-btn:hover {
+  background-color: #0b7dda;
+}
+
+/* Responsive print receipt */
+@media screen and (max-width: 768px) {
+  .payment-card {
+    padding: 15px;
+  }
+
+  .payment-history-container h2 {
+    font-size: 1.5rem;
+  }
+
+  .payment-card p {
+    font-size: 0.9rem;
+  }
+
+  .mark-paid-btn, .print-btn {
+    font-size: 1rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .payment-history-container {
+    padding: 10px;
+  }
+
+  .payment-history-container h2 {
+    font-size: 1.2rem;
+  }
+
+  .payment-card {
+    padding: 10px;
+  }
+
+  .payment-card p {
+    font-size: 0.85rem;
+  }
+
+  .mark-paid-btn, .print-btn {
+    font-size: 0.9rem;
+  }
+}
+
+/* Print receipt styling */
+@media print {
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+  }
+
+  .payment-receipt {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+  }
+
+  .payment-receipt h1 {
+    text-align: center;
+    font-size: 2rem;
+  }
+
+  .payment-receipt p {
+    font-size: 1rem;
+    margin: 5px 0;
+  }
+
+  .payment-receipt ul {
+    list-style-type: none;
+    padding: 0;
+  }
+
+  .payment-receipt ul li {
+    margin: 5px 0;
+  }
+}

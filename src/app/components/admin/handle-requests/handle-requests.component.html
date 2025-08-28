@@ -1,0 +1,27 @@
+<h2>Pending User Requests</h2>
+
+<!-- Show message if there are no requests -->
+<div *ngIf="requests.length === 0" class="no-requests">
+  No pending signup requests.
+</div>
+
+<!-- Show table if there are requests -->
+<table *ngIf="requests.length > 0">
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Role</th>
+    <th>Action</th>
+  </tr>
+  <tr *ngFor="let r of requests">
+    <td data-label="Name">{{ r.name }}</td>
+    <td data-label="Email">{{ r.email }}</td>
+    <td data-label="Phone">{{ r.phone }}</td>
+    <td data-label="Role">{{ r.role }}</td>
+    <td data-label="Action">
+      <button class="approve" (click)="approve(r.id)">Approve</button>
+      <button class="reject" (click)="reject(r.id)">Reject</button>
+    </td>
+  </tr>
+</table>
